@@ -1,4 +1,4 @@
-const V='imator-v1',CORE=['/','/team','/order','/css/style.css','/js/main.js','/js/lang.js','/images/logo.webp','/images/favicon.webp'];
+const V='imator-v2',CORE=['/','/team','/order','/css/style.css','/js/main.js','/js/lang.js','/images/logo.webp','/images/favicon.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
